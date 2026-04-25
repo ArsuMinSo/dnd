@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     // Close mobile nav
                     if (window.innerWidth <= 768) {
-                        navPanel.classList.remove('active');
+                        navPanel.classList.add('collapsed');
                     }
                 }
             }
@@ -27,16 +27,28 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Mobile navigation toggle
+    // Mobile/Desktop navigation toggle
     if (navToggle && navPanel) {
-        navToggle.addEventListener('click', function() {
-            navPanel.classList.toggle('active');
+        navToggle.addEventListener('click', function(e) {
+            e.stopPropagation();
+            navPanel.classList.toggle('collapsed');
+            
+            // Adjust body padding on desktop when nav is toggled
+            if (window.innerWidth > 768) {
+                if (navPanel.classList.contains('collapsed')) {
+                    document.body.style.paddingLeft = '20px';
+                } else {
+                    document.body.style.paddingLeft = '280px';
+                }
+            }
         });
         
-        // Close nav when clicking outside
+        // Close nav when clicking outside (on mobile)
         document.addEventListener('click', function(e) {
-            if (!navPanel.contains(e.target) && !navToggle.contains(e.target)) {
-                navPanel.classList.remove('active');
+            if (window.innerWidth <= 768) {
+                if (!navPanel.contains(e.target) && !navToggle.contains(e.target)) {
+                    navPanel.classList.add('collapsed');
+                }
             }
         });
     }
